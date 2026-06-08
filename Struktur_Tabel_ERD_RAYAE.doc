@@ -1,0 +1,674 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' 
+      xmlns:w='urn:schemas-microsoft-com:office:word' 
+      xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+    <meta charset="utf-8">
+    <title>Struktur Tabel ERD - RAYA-E</title>
+    <!--[if gte mso 9]>
+    <xml>
+        <w:WordDocument>
+            <w:View>Print</w:View>
+            <w:Zoom>100</w:Zoom>
+            <w:DoNotOptimizeForBrowser/>
+        </w:WordDocument>
+    </xml>
+    <![endif]-->
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #000000;
+            margin: 20px;
+        }
+        h2 {
+            font-size: 14pt;
+            color: #1e3a8a;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-align: center;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 25px;
+            font-size: 10pt;
+        }
+        table, th, td {
+            border: 1px solid #000000;
+        }
+        th {
+            background-color: #00adef;
+            color: #000000;
+            font-weight: bold;
+            text-align: center;
+            padding: 8px;
+            vertical-align: middle;
+        }
+        td {
+            padding: 8px;
+            vertical-align: middle;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-bold {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1 style="font-size: 16pt; font-weight: bold; color: #1e3a8a; margin: 0;">STRUKTUR TABEL BASIS DATA (ERD)</h1>
+        <h2 style="font-size: 12pt; font-weight: normal; color: #475569; margin: 5px 0 0 0;">SISTEM INFORMASI MANAJEMEN INVENTORIS & AKUNTANSI - RAYA-E</h2>
+        <hr style="border: 1.5px solid #00adef; margin-top: 15px; margin-bottom: 25px;">
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 6%; font-weight: bold;">No.</th>
+                <th style="width: 20%; font-weight: bold;">Nama Tabel</th>
+                <th style="width: 24%; font-weight: bold;">Atribut</th>
+                <th style="width: 30%; font-weight: bold;">Tipe Data</th>
+                <th style="width: 20%; font-weight: bold;">Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- ========================================== -->
+            <!-- 1. TABEL AKUNS -->
+            <!-- ========================================== -->
+            <tr>
+                <td rowspan="12" class="text-center">1</td>
+                <td rowspan="12" class="text-bold">akuns</td>
+                <td>id</td>
+                <td>bigint unsigned</td>
+                <td>PK</td>
+            </tr>
+            <tr>
+                <td>kode_akun</td>
+                <td>varchar(20)</td>
+                <td>Unique</td>
+            </tr>
+            <tr>
+                <td>nama_akun</td>
+                <td>varchar(255)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>tipe_akun</td>
+                <td>enum('Aset','Liabilitas','Ekuitas','Pendapatan','Beban')</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>kategori</td>
+                <td>enum('Lancar','Tidak Lancar','Operasional','Non-Operasional')</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>saldo_normal</td>
+                <td>decimal(20,2)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>posisi_normal</td>
+                <td>enum('Debit','Kredit')</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>parent_id</td>
+                <td>bigint unsigned</td>
+                <td>FK references akuns(id), Nullable</td>
+            </tr>
+            <tr>
+                <td>deskripsi</td>
+                <td>text</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>is_active</td>
+                <td>tinyint(1)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>created_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>updated_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+
+            <!-- ========================================== -->
+            <!-- 2. TABEL BARANG -->
+            <!-- ========================================== -->
+            <tr>
+                <td rowspan="11" class="text-center">2</td>
+                <td rowspan="11" class="text-bold">barang</td>
+                <td>id</td>
+                <td>bigint unsigned</td>
+                <td>PK</td>
+            </tr>
+            <tr>
+                <td>kode_barang</td>
+                <td>varchar(255)</td>
+                <td>Unique</td>
+            </tr>
+            <tr>
+                <td>nama_barang</td>
+                <td>varchar(255)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>kategori</td>
+                <td>varchar(255)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>merk</td>
+                <td>varchar(255)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>harga</td>
+                <td>decimal(15,2)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>stok</td>
+                <td>integer</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>stok_minimum</td>
+                <td>integer</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>metode</td>
+                <td>enum('FIFO')</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>created_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>updated_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+
+            <!-- ========================================== -->
+            <!-- 3. TABEL BARANG MASUK -->
+            <!-- ========================================== -->
+            <tr>
+                <td rowspan="10" class="text-center">3</td>
+                <td rowspan="10" class="text-bold">barang_masuk</td>
+                <td>id</td>
+                <td>bigint unsigned</td>
+                <td>PK</td>
+            </tr>
+            <tr>
+                <td>nomor_transaksi</td>
+                <td>varchar(255)</td>
+                <td>Unique</td>
+            </tr>
+            <tr>
+                <td>barang_id</td>
+                <td>bigint unsigned</td>
+                <td>FK references barang(id)</td>
+            </tr>
+            <tr>
+                <td>jumlah</td>
+                <td>integer</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>harga_beli</td>
+                <td>decimal(15,2)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>total_harga</td>
+                <td>decimal(15,2)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>tanggal_masuk</td>
+                <td>date</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>supplier</td>
+                <td>varchar(255)</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>created_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>updated_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+
+            <!-- ========================================== -->
+            <!-- 4. TABEL SERIAL NUMBERS -->
+            <!-- ========================================== -->
+            <tr>
+                <td rowspan="10" class="text-center">4</td>
+                <td rowspan="10" class="text-bold">serial_numbers</td>
+                <td>id</td>
+                <td>bigint unsigned</td>
+                <td>PK</td>
+            </tr>
+            <tr>
+                <td>serial_number</td>
+                <td>varchar(255)</td>
+                <td>Unique</td>
+            </tr>
+            <tr>
+                <td>barang_id</td>
+                <td>bigint unsigned</td>
+                <td>FK references barang(id)</td>
+            </tr>
+            <tr>
+                <td>barang_masuk_id</td>
+                <td>bigint unsigned</td>
+                <td>FK references barang_masuk(id)</td>
+            </tr>
+            <tr>
+                <td>harga_beli</td>
+                <td>decimal(15,2)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>status</td>
+                <td>enum('READY','TERJUAL')</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>tanggal_masuk</td>
+                <td>date</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>tanggal_keluar</td>
+                <td>date</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>created_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>updated_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+
+            <!-- ========================================== -->
+            <!-- 5. TABEL BARANG KELUAR -->
+            <!-- ========================================== -->
+            <tr>
+                <td rowspan="11" class="text-center">5</td>
+                <td rowspan="11" class="text-bold">barang_keluar</td>
+                <td>id</td>
+                <td>bigint unsigned</td>
+                <td>PK</td>
+            </tr>
+            <tr>
+                <td>nomor_transaksi</td>
+                <td>varchar(255)</td>
+                <td>Index</td>
+            </tr>
+            <tr>
+                <td>barang_id</td>
+                <td>bigint unsigned</td>
+                <td>FK references barang(id)</td>
+            </tr>
+            <tr>
+                <td>serial_number_id</td>
+                <td>bigint unsigned</td>
+                <td>FK references serial_numbers(id)</td>
+            </tr>
+            <tr>
+                <td>hpp</td>
+                <td>decimal(15,2)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>harga_jual</td>
+                <td>decimal(15,2)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>laba</td>
+                <td>decimal(15,2)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>tanggal_keluar</td>
+                <td>date</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>customer</td>
+                <td>varchar(255)</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>metode_pembayaran</td>
+                <td>varchar(255)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>created_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>updated_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+
+            <!-- ========================================== -->
+            <!-- 6. TABEL JURNAL ENTRIES -->
+            <!-- ========================================== -->
+            <tr>
+                <td rowspan="9" class="text-center">6</td>
+                <td rowspan="9" class="text-bold">jurnal_entries</td>
+                <td>id</td>
+                <td>bigint unsigned</td>
+                <td>PK</td>
+            </tr>
+            <tr>
+                <td>no_jurnal</td>
+                <td>varchar(255)</td>
+                <td>Unique</td>
+            </tr>
+            <tr>
+                <td>tanggal</td>
+                <td>date</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>referensi</td>
+                <td>varchar(255)</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>referensi_type</td>
+                <td>varchar(255)</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>keterangan</td>
+                <td>text</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>user_id</td>
+                <td>bigint unsigned</td>
+                <td>FK references users(id)</td>
+            </tr>
+            <tr>
+                <td>created_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>updated_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+
+            <!-- ========================================== -->
+            <!-- 7. TABEL JURNAL DETAILS -->
+            <!-- ========================================== -->
+            <tr>
+                <td rowspan="8" class="text-center">7</td>
+                <td rowspan="8" class="text-bold">jurnal_details</td>
+                <td>id</td>
+                <td>bigint unsigned</td>
+                <td>PK</td>
+            </tr>
+            <tr>
+                <td>jurnal_entry_id</td>
+                <td>bigint unsigned</td>
+                <td>FK references jurnal_entries(id)</td>
+            </tr>
+            <tr>
+                <td>akun_id</td>
+                <td>bigint unsigned</td>
+                <td>FK references akuns(id)</td>
+            </tr>
+            <tr>
+                <td>debit</td>
+                <td>decimal(20,2)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>kredit</td>
+                <td>decimal(20,2)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>keterangan</td>
+                <td>text</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>created_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>updated_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+
+            <!-- ========================================== -->
+            <!-- 8. TABEL USERS -->
+            <!-- ========================================== -->
+            <tr>
+                <td rowspan="7" class="text-center">8</td>
+                <td rowspan="7" class="text-bold">users</td>
+                <td>id</td>
+                <td>bigint unsigned</td>
+                <td>PK</td>
+            </tr>
+            <tr>
+                <td>email</td>
+                <td>varchar(255)</td>
+                <td>Unique</td>
+            </tr>
+            <tr>
+                <td>password</td>
+                <td>varchar(255)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>role</td>
+                <td>enum('admin','owner')</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>remember_token</td>
+                <td>varchar(100)</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>created_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>updated_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+
+            <!-- ========================================== -->
+            <!-- 9. TABEL ACCESS CODES -->
+            <!-- ========================================== -->
+            <tr>
+                <td rowspan="10" class="text-center">9</td>
+                <td rowspan="10" class="text-bold">access_codes</td>
+                <td>id</td>
+                <td>bigint unsigned</td>
+                <td>PK</td>
+            </tr>
+            <tr>
+                <td>code</td>
+                <td>varchar(20)</td>
+                <td>Unique</td>
+            </tr>
+            <tr>
+                <td>description</td>
+                <td>varchar(255)</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>for_role</td>
+                <td>enum('admin','owner')</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>is_active</td>
+                <td>tinyint(1)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>max_uses</td>
+                <td>integer</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>current_uses</td>
+                <td>integer</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>expires_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>created_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>updated_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+
+            <!-- ========================================== -->
+            <!-- 10. TABEL LAPORAN STOK BARANG -->
+            <!-- ========================================== -->
+            <tr>
+                <td rowspan="7" class="text-center">10</td>
+                <td rowspan="7" class="text-bold">laporan_stok_barang</td>
+                <td>id</td>
+                <td>bigint unsigned</td>
+                <td>PK</td>
+            </tr>
+            <tr>
+                <td>barang_id</td>
+                <td>bigint unsigned</td>
+                <td>FK references barang(id)</td>
+            </tr>
+            <tr>
+                <td>periode</td>
+                <td>varchar(7)</td>
+                <td>Unique Compound Key</td>
+            </tr>
+            <tr>
+                <td>total_masuk</td>
+                <td>integer</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>total_keluar</td>
+                <td>integer</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>created_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>updated_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+
+            <!-- ========================================== -->
+            <!-- 11. TABEL LAPORAN PENJUALAN -->
+            <!-- ========================================== -->
+            <tr>
+                <td rowspan="9" class="text-center">11</td>
+                <td rowspan="9" class="text-bold">laporan_penjualan</td>
+                <td>id</td>
+                <td>bigint unsigned</td>
+                <td>PK</td>
+            </tr>
+            <tr>
+                <td>user_id</td>
+                <td>bigint unsigned</td>
+                <td>FK references users(id)</td>
+            </tr>
+            <tr>
+                <td>periode_awal</td>
+                <td>date</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>periode_akhir</td>
+                <td>date</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>periode</td>
+                <td>varchar(7)</td>
+                <td>Unique</td>
+            </tr>
+            <tr>
+                <td>total_penjualan</td>
+                <td>decimal(15,2)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>total_laba</td>
+                <td>decimal(15,2)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>created_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+            <tr>
+                <td>updated_at</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

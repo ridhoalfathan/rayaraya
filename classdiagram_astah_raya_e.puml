@@ -1,0 +1,235 @@
+﻿@startuml classdiagram_astah_raya_e
+' ============================================================
+' CLASS DIAGRAM RAYA-E - Astah Style
+' ============================================================
+
+top to bottom direction
+skinparam backgroundColor #ffffff
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontName Arial
+skinparam classFontSize 13
+skinparam classFontStyle bold
+skinparam classBackgroundColor #fff9c4
+skinparam classBorderColor #222222
+skinparam classArrowColor #333333
+skinparam classHeaderBackgroundColor #fff4a3
+skinparam classStereotypeFontSize 11
+skinparam linetype ortho
+skinparam nodesep 65
+skinparam ranksep 90
+hide circle
+
+class User {
+  - id : int
+  - email : string
+  - password : string
+  - role : string
+  --
+  + login() : void
+  + logout() : void
+  + isAdmin() : boolean
+  + isOwner() : boolean
+  + getRoleName() : string
+}
+
+class Admin {
+  --
+  + kelolaBarang() : void
+  + kelolaBarangMasuk() : void
+  + kelolaBarangKeluar() : void
+  + kelolaSerialNumber() : void
+  + kelolaAkun() : void
+}
+
+class Owner {
+  --
+  + melihatDashboard() : void
+  + melihatLaporanStok() : void
+  + melihatLaporanPenjualan() : void
+  + melihatJurnalUmum() : void
+  + melihatAkun() : void
+}
+
+class Barang {
+  - id : int
+  - kodeBarang : string
+  - namaBarang : string
+  - kategori : string
+  - merk : string
+  - harga : decimal
+  - stok : int
+  - stokMinimum : int
+  - metode : string
+  --
+  + tambahBarang() : void
+  + ubahBarang() : void
+  + hapusBarang() : void
+  + tampilkanBarang() : void
+  + cekStatusStok() : string
+}
+
+class BarangMasuk {
+  - id : int
+  - nomorTransaksi : string
+  - jumlah : int
+  - hargaBeli : decimal
+  - totalHarga : decimal
+  - tanggalMasuk : date
+  - supplier : string
+  --
+  + tambahBarangMasuk() : void
+  + hapusBarangMasuk() : void
+  + generateNomorTransaksi() : string
+  + tampilkanBarangMasuk() : void
+}
+
+class SerialNumber {
+  - id : int
+  - serialNumber : string
+  - hargaBeli : decimal
+  - status : string
+  - tanggalMasuk : date
+  - tanggalKeluar : date
+  --
+  + cekReady() : boolean
+  + cekTerjual() : boolean
+  + tampilkanSerialNumber() : void
+}
+
+class BarangKeluar {
+  - id : int
+  - nomorTransaksi : string
+  - hpp : decimal
+  - hargaJual : decimal
+  - laba : decimal
+  - tanggalKeluar : date
+  - customer : string
+  - metodePembayaran : string
+  --
+  + tambahBarangKeluar() : void
+  + hapusBarangKeluar() : void
+  + generateNomorTransaksi() : string
+  + hitungLaba() : decimal
+  + tampilkanBarangKeluar() : void
+}
+
+class Akun {
+  - id : int
+  - kodeAkun : string
+  - namaAkun : string
+  - tipeAkun : string
+  - kategori : string
+  - saldoNormal : decimal
+  - posisiNormal : string
+  - isActive : boolean
+  --
+  + tambahAkun() : void
+  + ubahAkun() : void
+  + hapusAkun() : void
+  + tampilkanAkun() : void
+  + getFullName() : string
+}
+
+class JurnalEntry {
+  - id : int
+  - noJurnal : string
+  - tanggal : date
+  - referensi : string
+  - referensiType : string
+  - keterangan : string
+  --
+  + buatJurnal() : void
+  + generateNoJurnal() : string
+  + hitungTotalDebit() : decimal
+  + hitungTotalKredit() : decimal
+  + tampilkanJurnal() : void
+}
+
+class JurnalDetail {
+  - id : int
+  - debit : decimal
+  - kredit : decimal
+  - keterangan : string
+  --
+  + tambahDetailJurnal() : void
+  + ubahDetailJurnal() : void
+  + hapusDetailJurnal() : void
+  + tampilkanDetailJurnal() : void
+}
+
+class LaporanStokBarang {
+  - id : int
+  - periode : string
+  - totalMasuk : int
+  - totalKeluar : int
+  --
+  + generateLaporan() : void
+  + cetakLaporan() : void
+  + tampilkanLaporan() : void
+}
+
+class LaporanPenjualan {
+  - id : int
+  - periode : string
+  - periodeAwal : date
+  - periodeAkhir : date
+  - totalPenjualan : decimal
+  - totalLaba : decimal
+  --
+  + generateLaporan() : void
+  + exportLaporan() : void
+  + tampilkanLaporan() : void
+}
+
+' ============================================================
+' Inheritance role user
+' ============================================================
+User <|-- Admin
+User <|-- Owner
+
+' ============================================================
+' Layout helper supaya lebih portrait dan rapi
+' ============================================================
+User -[hidden]down- Barang
+Barang -[hidden]down- BarangMasuk
+BarangMasuk -[hidden]down- SerialNumber
+SerialNumber -[hidden]down- BarangKeluar
+BarangKeluar -[hidden]down- LaporanStokBarang
+LaporanStokBarang -[hidden]down- LaporanPenjualan
+LaporanPenjualan -[hidden]down- JurnalEntry
+JurnalEntry -[hidden]down- JurnalDetail
+JurnalDetail -[hidden]down- Akun
+Admin -[hidden]right- Owner
+BarangMasuk -[hidden]right- SerialNumber
+JurnalEntry -[hidden]right- LaporanPenjualan
+JurnalDetail -[hidden]right- Akun
+
+' ============================================================
+' Association tanpa label kata agar garis lebih bersih
+' ============================================================
+User "1" -- "N" JurnalEntry
+User "1" -- "N" LaporanPenjualan
+
+Admin "1" -- "N" Barang
+Admin "1" -- "N" BarangMasuk
+Admin "1" -- "N" BarangKeluar
+Admin "1" -- "N" Akun
+
+Owner "1" -- "N" LaporanStokBarang
+Owner "1" -- "N" LaporanPenjualan
+Owner "1" -- "N" JurnalEntry
+
+Barang "1" -- "N" BarangMasuk
+Barang "1" -- "N" SerialNumber
+Barang "1" -- "N" BarangKeluar
+Barang "1" -- "N" LaporanStokBarang
+
+BarangMasuk "1" -- "N" SerialNumber
+SerialNumber "1" -- "0..1" BarangKeluar
+
+JurnalEntry "1" -- "N" JurnalDetail
+Akun "1" -- "N" JurnalDetail
+Akun "1" -- "N" Akun
+
+@enduml

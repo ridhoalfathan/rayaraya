@@ -1,0 +1,751 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' 
+      xmlns:w='urn:schemas-microsoft-com:office:word' 
+      xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+    <meta charset="utf-8">
+    <title>Laporan Pengujian BlackBox - RAYA-E</title>
+    <!--[if gte mso 9]>
+    <xml>
+        <w:WordDocument>
+            <w:View>Print</w:View>
+            <w:Zoom>100</w:Zoom>
+            <w:DoNotOptimizeForBrowser/>
+        </w:WordDocument>
+    </xml>
+    <![endif]-->
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #000000;
+            margin: 20px;
+        }
+        h2 {
+            font-size: 14pt;
+            color: #1e3a8a;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 25px;
+            font-size: 10pt;
+        }
+        table, th, td {
+            border: 1px solid #000000;
+        }
+        th {
+            background-color: #f2f2f2;
+            text-align: center;
+            font-weight: bold;
+            padding: 8px;
+            vertical-align: middle;
+        }
+        td {
+            padding: 8px;
+            vertical-align: top;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-bold {
+            font-weight: bold;
+        }
+        .skenario-title {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            text-align: left;
+            padding: 6px 8px;
+        }
+        .caption {
+            font-size: 11pt;
+            font-weight: bold;
+            margin-bottom: 6px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h1 style="font-size: 18pt; font-weight: bold; color: #1e3a8a; margin: 0;">LAPORAN PENGUJIAN BLACK BOX</h1>
+        <h2 style="font-size: 14pt; font-weight: normal; color: #475569; margin: 5px 0 0 0;">SISTEM INFORMASI MANAJEMEN INVENTORIS & AKUNTANSI - RAYA-E</h2>
+        <hr style="border: 1.5px solid #1e3a8a; margin-top: 15px; margin-bottom: 30px;">
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 1. AUTHENTIKASI -->
+    <!-- ========================================== -->
+    <div class="caption">Tabel 4. 1 Pengujian BlackBox Fitur Autentikasi (Login & Logout)</div>
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="2" style="width: 8%;">Test No</th>
+                <th rowspan="2" style="width: 22%;">Test Case</th>
+                <th rowspan="2" style="width: 25%;">Input Data</th>
+                <th colspan="2" style="width: 37%;">Result</th>
+                <th rowspan="2" style="width: 8%;">Status</th>
+            </tr>
+            <tr>
+                <th>Expected</th>
+                <th>Actual</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>Melakukan login dengan data akun valid</td>
+                <td>
+                    Memasukkan data akun valid:<br>
+                    a. Email: admin@rayae.com<br>
+                    b. Password: password<br>
+                    Klik button login
+                </td>
+                <td>Sistem menerima input, memverifikasi akun, dan mengarahkan ke dashboard utama.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center"></td>
+                <td>Mengeluarkan akun (Logout)</td>
+                <td>Klik button/menu logout di sidebar/navbar.</td>
+                <td>Sistem menghapus session login user dan mengarahkan kembali ke halaman login.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td colspan="6" class="skenario-title">Skenario Alternatif</td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>Melakukan login dengan data tidak valid</td>
+                <td>
+                    a. Memasukkan email valid dan password salah<br>
+                    b. Klik button login
+                </td>
+                <td>Sistem menampilkan pesan error "These credentials do not match our records."</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center">3</td>
+                <td>Melakukan login dengan email kosong</td>
+                <td>
+                    a. Input email tidak diisi<br>
+                    b. Klik button login
+                </td>
+                <td>Browser/sistem menampilkan peringatan validasi "Please fill out this field"</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ========================================== -->
+    <!-- 2. DASHBOARD -->
+    <!-- ========================================== -->
+    <div class="caption">Tabel 4. 2 Pengujian BlackBox Halaman Dashboard & Notifikasi Stok Rendah</div>
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="2" style="width: 8%;">Test No</th>
+                <th rowspan="2" style="width: 22%;">Test Case</th>
+                <th rowspan="2" style="width: 25%;">Input Data</th>
+                <th colspan="2" style="width: 37%;">Result</th>
+                <th rowspan="2" style="width: 8%;">Status</th>
+            </tr>
+            <tr>
+                <th>Expected</th>
+                <th>Actual</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>Menampilkan ringkasan data dashboard</td>
+                <td>Mengakses menu Dashboard setelah login.</td>
+                <td>Sistem menampilkan jumlah item, total stok, tanggal cetak, dan status keseluruhan barang.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>Menampilkan alert boks stok rendah/habis</td>
+                <td>Mengakses dashboard saat ada barang dengan jumlah stok &le; stok minimum.</td>
+                <td>Sistem secara dinamis memuat boks peringatan merah-lembut premium (Low Stock Alerts) di atas halaman.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center">3</td>
+                <td>Menggunakan quick-action restock</td>
+                <td>Klik button "Restock Sekarang" pada boks peringatan.</td>
+                <td>Sistem mengarahkan pengguna ke halaman Laporan Stok Barang dengan filter status 'rendah' otomatis terpasang.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ========================================== -->
+    <!-- 3. BARANG -->
+    <!-- ========================================== -->
+    <div class="caption">Tabel 4. 3 Pengujian BlackBox Master Data Produk/Barang</div>
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="2" style="width: 8%;">Test No</th>
+                <th rowspan="2" style="width: 22%;">Test Case</th>
+                <th rowspan="2" style="width: 25%;">Input Data</th>
+                <th colspan="2" style="width: 37%;">Result</th>
+                <th rowspan="2" style="width: 8%;">Status</th>
+            </tr>
+            <tr>
+                <th>Expected</th>
+                <th>Actual</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>Menambahkan master data barang valid</td>
+                <td>
+                    Mengisi data form barang valid:<br>
+                    a. Kode: BRG-TV-01<br>
+                    b. Nama: TV LED LG 32 Inch<br>
+                    c. Kategori: TV<br>
+                    d. Merk: LG<br>
+                    e. Stok Minimum: 3<br>
+                    Klik button Simpan
+                </td>
+                <td>Sistem menerima data, menyimpannya ke database, dan menampilkan notifikasi sukses.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center"></td>
+                <td>Mengubah data barang valid</td>
+                <td>
+                    a. Klik button Edit pada data barang<br>
+                    b. Mengubah stok minimum menjadi 5<br>
+                    c. Klik button Simpan
+                </td>
+                <td>Sistem berhasil memperbarui data barang di database dan menampilkan informasi terupdate.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center"></td>
+                <td>Menghapus data barang</td>
+                <td>
+                    a. Klik button Hapus pada data barang<br>
+                    b. Klik Konfirmasi Hapus
+                </td>
+                <td>Sistem menghapus data barang dari database dan menghilangkan baris barang pada tabel.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td colspan="6" class="skenario-title">Skenario Alternatif</td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>Menambah barang tidak valid (kosong)</td>
+                <td>
+                    a. Nama barang dikosongkan<br>
+                    b. Klik button Simpan
+                </td>
+                <td>Sistem menolak input dan memunculkan pesan validasi "Please fill out this field"</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center">3</td>
+                <td>Menambah barang dengan kode duplikat</td>
+                <td>
+                    a. Memasukkan kode "BRG-TV-01" yang sudah ada<br>
+                    b. Klik button Simpan
+                </td>
+                <td>Sistem menampilkan pesan error "Kode barang sudah digunakan."</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ========================================== -->
+    <!-- 4. AKUN (COA) -->
+    <!-- ========================================== -->
+    <div class="caption">Tabel 4. 4 Pengujian BlackBox Master Data Rekening Akun (COA)</div>
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="2" style="width: 8%;">Test No</th>
+                <th rowspan="2" style="width: 22%;">Test Case</th>
+                <th rowspan="2" style="width: 25%;">Input Data</th>
+                <th colspan="2" style="width: 37%;">Result</th>
+                <th rowspan="2" style="width: 8%;">Status</th>
+            </tr>
+            <tr>
+                <th>Expected</th>
+                <th>Actual</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>Menambahkan master data akun valid</td>
+                <td>
+                    Mengisi data form COA valid:<br>
+                    a. Kode: 11110<br>
+                    b. Nama Akun: Kas Toko<br>
+                    c. Tipe Akun: Aset<br>
+                    d. Posisi Normal: Debit<br>
+                    e. Saldo Normal: 15.000.000<br>
+                    Klik button Simpan
+                </td>
+                <td>Sistem memverifikasi, menyimpan akun baru ke database, dan menampilkannya pada daftar COA.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center"></td>
+                <td>Mengubah data akun</td>
+                <td>
+                    a. Klik button Edit pada data akun<br>
+                    b. Mengubah nama akun menjadi "Kas Utama Toko"<br>
+                    c. Klik button Simpan
+                </td>
+                <td>Sistem berhasil memperbarui data nama akun di database dan menampilkan data terbaru.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td colspan="6" class="skenario-title">Skenario Alternatif</td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>Menambah data akun dengan kode duplikat</td>
+                <td>
+                    a. Memasukkan kode akun "11110" yang sudah ada<br>
+                    b. Klik button Simpan
+                </td>
+                <td>Sistem menolak dan memunculkan error validasi "Kode akun sudah terdaftar".</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ========================================== -->
+    <!-- 5. BARANG MASUK -->
+    <!-- ========================================== -->
+    <div class="caption">Tabel 4. 5 Pengujian BlackBox Transaksi Barang Masuk</div>
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="2" style="width: 8%;">Test No</th>
+                <th rowspan="2" style="width: 22%;">Test Case</th>
+                <th rowspan="2" style="width: 25%;">Input Data</th>
+                <th colspan="2" style="width: 37%;">Result</th>
+                <th rowspan="2" style="width: 8%;">Status</th>
+            </tr>
+            <tr>
+                <th>Expected</th>
+                <th>Actual</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>Mencatat transaksi barang masuk valid</td>
+                <td>
+                    Mengisi form barang masuk:<br>
+                    a. Supplier: PT. Sinar Baru<br>
+                    b. Tanggal Masuk: 2026-05-20<br>
+                    c. Barang: TV LED LG 32 Inch<br>
+                    d. Input Serial Numbers: SNLG32001, SNLG32002<br>
+                    e. Harga Beli: 2.000.000<br>
+                    Klik button Simpan
+                </td>
+                <td>Sistem mencatat transaksi, menambahkan sisa unit barang masuk ke stok barang, meregistrasi status serial number baru sebagai READY, dan menjurnal transaksi ke Jurnal Umum otomatis.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td colspan="6" class="skenario-title">Skenario Alternatif</td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>Mencatat transaksi dengan Serial Number duplikat</td>
+                <td>
+                    a. Menginput Serial Number "SNLG32001" yang sudah berstatus READY<br>
+                    b. Klik button Simpan
+                </td>
+                <td>Sistem menampilkan pesan error "Serial number SNLG32001 sudah terdaftar." dan membatalkan simpan.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ========================================== -->
+    <!-- 6. BARANG KELUAR -->
+    <!-- ========================================== -->
+    <div class="caption">Tabel 4. 6 Pengujian BlackBox Transaksi Barang Keluar & Cetak Invoice</div>
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="2" style="width: 8%;">Test No</th>
+                <th rowspan="2" style="width: 22%;">Test Case</th>
+                <th rowspan="2" style="width: 25%;">Input Data</th>
+                <th colspan="2" style="width: 37%;">Result</th>
+                <th rowspan="2" style="width: 8%;">Status</th>
+            </tr>
+            <tr>
+                <th>Expected</th>
+                <th>Actual</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>Mencatat transaksi barang keluar (Penjualan) valid</td>
+                <td>
+                    Mengisi form barang keluar:<br>
+                    a. Pelanggan/Customer: Ibu Rini<br>
+                    b. Tanggal Keluar: 2026-05-22<br>
+                    c. Barang: TV LED LG 32 Inch<br>
+                    d. Pilih Serial Number: SNLG32001 (FIFO otomatis)<br>
+                    e. Harga Jual: 2.500.000<br>
+                    Klik button Simpan
+                </td>
+                <td>Sistem memotong kuantitas stok barang, mengubah status SNLG32001 menjadi TERJUAL, menghitung HPP (FIFO) & Laba secara otomatis, menjurnal ke akuntansi, dan menyimpan transaksi.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center"></td>
+                <td>Mencetak Invoice Transaksi Penjualan</td>
+                <td>Mengklik button "Invoice" pada baris transaksi Ibu Rini.</td>
+                <td>Sistem memuat detail cetak invoice transaksi penjualan berisi nama pelanggan, barang, nomor seri, harga jual, dan total.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td colspan="6" class="skenario-title">Skenario Alternatif</td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>Mencatat barang keluar tanpa memilih serial number</td>
+                <td>
+                    a. Mengisi form tanpa memilih serial number<br>
+                    b. Klik button Simpan
+                </td>
+                <td>Sistem memicu error validasi "Nomor seri harus dipilih."</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ========================================== -->
+    <!-- 7. LAPORAN STOK -->
+    <!-- ========================================== -->
+    <div class="caption">Tabel 4. 7 Pengujian BlackBox Laporan Stok Persediaan Barang (FIFO)</div>
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="2" style="width: 8%;">Test No</th>
+                <th rowspan="2" style="width: 22%;">Test Case</th>
+                <th rowspan="2" style="width: 25%;">Input Data</th>
+                <th colspan="2" style="width: 37%;">Result</th>
+                <th rowspan="2" style="width: 8%;">Status</th>
+            </tr>
+            <tr>
+                <th>Expected</th>
+                <th>Actual</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>Menampilkan data Laporan Stok</td>
+                <td>Mengakses menu Laporan &gt; Stok.</td>
+                <td>Sistem memuat daftar stok barang lengkap dengan kolom Metode (FIFO), Nilai Persediaan, status stok, dan total nilai keseluruhan di bawah tabel.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>Melakukan filter pencarian barang</td>
+                <td>
+                    a. Menginput pencarian: "LG"<br>
+                    b. Klik button Filter
+                </td>
+                <td>Tabel menyaring baris barang sehingga hanya menampilkan barang dengan nama/merk yang mengandung "LG".</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center">3</td>
+                <td>Ekspor Laporan Stok ke Excel</td>
+                <td>Klik button "Export Excel" (hijau).</td>
+                <td>Sistem men-download file Laporan_Stok.xls berisi data stok, status, metode FIFO, dan total nilai aset secara rapi.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center">4</td>
+                <td>Ekspor Laporan Stok ke PDF</td>
+                <td>Klik button "Export PDF" (merah).</td>
+                <td>Sistem men-download file Laporan_Stok.pdf berorientasi landscape secara instan.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ========================================== -->
+    <!-- 8. KARTU STOK -->
+    <!-- ========================================== -->
+    <div class="caption">Tabel 4. 8 Pengujian BlackBox Laporan Kartu Stok Barang (FIFO)</div>
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="2" style="width: 8%;">Test No</th>
+                <th rowspan="2" style="width: 22%;">Test Case</th>
+                <th rowspan="2" style="width: 25%;">Input Data</th>
+                <th colspan="2" style="width: 37%;">Result</th>
+                <th rowspan="2" style="width: 8%;">Status</th>
+            </tr>
+            <tr>
+                <th>Expected</th>
+                <th>Actual</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>Menampilkan data Kartu Stok</td>
+                <td>
+                    a. Memilih barang: "TV LED LG 32 Inch"<br>
+                    b. Memasukkan rentang tanggal<br>
+                    c. Klik button Filter
+                </td>
+                <td>Sistem menghitung saldo awal, memproses rentang mutasi barang masuk/keluar secara berurutan, dan memuat tabel sisa persediaan per lapisan harga (FIFO layers).</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>Ekspor Kartu Stok ke PDF</td>
+                <td>Klik button "Export PDF" (merah) pada laporan kartu stok terfilter.</td>
+                <td>Sistem berhasil mengunduh berkas Kartu_Stok_NamaBarang.pdf dengan format cetak landscape yang bersih.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ========================================== -->
+    <!-- 9. PENJUALAN -->
+    <!-- ========================================== -->
+    <div class="caption">Tabel 4. 9 Pengujian BlackBox Laporan Penjualan (HPP & Laba)</div>
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="2" style="width: 8%;">Test No</th>
+                <th rowspan="2" style="width: 22%;">Test Case</th>
+                <th rowspan="2" style="width: 25%;">Input Data</th>
+                <th colspan="2" style="width: 37%;">Result</th>
+                <th rowspan="2" style="width: 8%;">Status</th>
+            </tr>
+            <tr>
+                <th>Expected</th>
+                <th>Actual</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>Menampilkan rekapitulasi data Laporan Penjualan</td>
+                <td>Mengakses menu Laporan &gt; Penjualan.</td>
+                <td>Sistem menyajikan daftar penjualan terkelompok per transaksi & barang, HPP FIFO, harga jual, laba kotor, dan boks statistik total HPP, total Omset, dan total Laba.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>Pencarian filter nama barang</td>
+                <td>
+                    a. Mengisi input Cari Barang: "LG"<br>
+                    b. Klik button Filter
+                </td>
+                <td>Tabel disaring hanya menampilkan transaksi penjualan barang yang mengandung teks "LG".</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center">3</td>
+                <td>Ekspor Laporan Penjualan ke Excel</td>
+                <td>Klik button "Export Excel" (hijau).</td>
+                <td>Sistem memicu download file Laporan_Penjualan.xls lengkap dengan modal persediaan FIFO dan total keuntungan bersih.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ========================================== -->
+    <!-- 10. JURNAL UMUM -->
+    <!-- ========================================== -->
+    <div class="caption">Tabel 4. 10 Pengujian BlackBox Laporan Jurnal Umum</div>
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="2" style="width: 8%;">Test No</th>
+                <th rowspan="2" style="width: 22%;">Test Case</th>
+                <th rowspan="2" style="width: 25%;">Input Data</th>
+                <th colspan="2" style="width: 37%;">Result</th>
+                <th rowspan="2" style="width: 8%;">Status</th>
+            </tr>
+            <tr>
+                <th>Expected</th>
+                <th>Actual</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>Membuka Laporan Jurnal Umum (Default Periode)</td>
+                <td>Mengklik menu Laporan &gt; Jurnal Umum.</td>
+                <td>Sistem membatasi data dari tanggal 1 bulan berjalan s.d. hari ini secara default dan menuliskannya di input filter, lalu menampilkan baris jurnal debit-kredit teratur.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>Ekspor Jurnal Umum ke Excel</td>
+                <td>Klik button "Export Excel" (hijau) di baris filter.</td>
+                <td>Sistem men-download file Laporan_Jurnal_Umum.xls dengan mempertahankan format indentasi teks akun kredit menjorok ke kanan.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center">3</td>
+                <td>Ekspor Jurnal Umum ke PDF</td>
+                <td>Klik button "Export PDF" (merah) di baris filter.</td>
+                <td>Sistem mengunduh PDF cetak Jurnal Umum periode aktif.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ========================================== -->
+    <!-- 11. BUKU BESAR -->
+    <!-- ========================================== -->
+    <div class="caption">Tabel 4. 11 Pengujian BlackBox Laporan Buku Besar</div>
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="2" style="width: 8%;">Test No</th>
+                <th rowspan="2" style="width: 22%;">Test Case</th>
+                <th rowspan="2" style="width: 25%;">Input Data</th>
+                <th colspan="2" style="width: 37%;">Result</th>
+                <th rowspan="2" style="width: 8%;">Status</th>
+            </tr>
+            <tr>
+                <th>Expected</th>
+                <th>Actual</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>Menampilkan data mutasi Buku Besar per Akun</td>
+                <td>
+                    a. Memilih Akun: "11110 - Kas Utama Toko"<br>
+                    b. Mengisi rentang tanggal<br>
+                    c. Klik button Filter
+                </td>
+                <td>Sistem memuat saldo awal periode, daftar mutasi debit/kredit secara berurutan waktu, saldo akumulasi berjalan, dan saldo akhir akun terkait.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>Ekspor Buku Besar ke Excel</td>
+                <td>Klik button "Export Excel" (hijau).</td>
+                <td>Sistem berhasil men-download berkas Buku Besar dalam format Excel Laporan_Buku_Besar.xls.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td class="text-center">3</td>
+                <td>Ekspor Buku Besar ke PDF</td>
+                <td>Klik button "Export PDF" (merah).</td>
+                <td>Sistem mengunduh file PDF Buku Besar komprehensif.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ========================================== -->
+    <!-- 12. PROFIL -->
+    <!-- ========================================== -->
+    <div class="caption">Tabel 4. 12 Pengujian BlackBox Pengaturan Profil & Ganti Password</div>
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="2" style="width: 8%;">Test No</th>
+                <th rowspan="2" style="width: 22%;">Test Case</th>
+                <th rowspan="2" style="width: 25%;">Input Data</th>
+                <th colspan="2" style="width: 37%;">Result</th>
+                <th rowspan="2" style="width: 8%;">Status</th>
+            </tr>
+            <tr>
+                <th>Expected</th>
+                <th>Actual</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td>Mengubah password akun user valid</td>
+                <td>
+                    Mengisi form ganti password:<br>
+                    a. Password saat ini: password<br>
+                    b. Password baru: rahasia123<br>
+                    c. Konfirmasi password baru: rahasia123<br>
+                    Klik button Ubah Password
+                </td>
+                <td>Sistem memvalidasi password saat ini, memperbarui data enkripsi di database, dan memicu notifikasi sukses.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+            <tr>
+                <td colspan="6" class="skenario-title">Skenario Alternatif</td>
+            </tr>
+            <tr>
+                <td class="text-center">2</td>
+                <td>Mengubah password dengan password saat ini salah</td>
+                <td>
+                    a. Memasukkan password saat ini: password_salah<br>
+                    b. Mengisi password baru valid<br>
+                    c. Klik button Ubah Password
+                </td>
+                <td>Sistem menolak pembaruan password dan menampilkan pesan notifikasi error password saat ini salah.</td>
+                <td>Sesuai dengan yang diharapkan</td>
+                <td class="text-center">Berhasil</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

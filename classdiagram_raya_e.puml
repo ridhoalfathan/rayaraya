@@ -1,0 +1,426 @@
+@startuml classdiagram_raya_e
+' ============================================================
+' CLASS DIAGRAM - RAYA-E
+' Gaya: Astah-style (3 bagian: nama, atribut, method)
+' Paste ke https://www.plantuml.com/plantuml/uml/
+' ============================================================
+
+skinparam classAttributeIconSize 0
+skinparam classFontName Arial
+skinparam classFontSize 11
+skinparam classHeaderBackgroundColor #1e40af
+skinparam classFontColor<<header>> white
+skinparam classBackgroundColor #ffffff
+skinparam classBorderColor #1e40af
+skinparam classArrowColor #333333
+skinparam packageBackgroundColor #f0f4ff
+skinparam packageBorderColor #1e40af
+skinparam packageFontSize 12
+skinparam packageFontStyle bold
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 80
+
+' ============================================================
+' PACKAGE: Models
+' ============================================================
+package "Models" {
+
+  class User {
+    - id : bigint
+    - email : String
+    - password : String
+    - role : String
+    - remember_token : String
+    - created_at : DateTime
+    - updated_at : DateTime
+    ..
+    + isOwner() : Boolean
+    + isAdmin() : Boolean
+    + getRoleNameAttribute() : String
+  }
+
+  class AccessCode {
+    - id : bigint
+    - code : String
+    - description : String
+    - for_role : String
+    - is_active : Boolean
+    - max_uses : Integer
+    - current_uses : Integer
+    - expires_at : DateTime
+    - created_at : DateTime
+    - updated_at : DateTime
+    ..
+    + isValid() : Boolean
+    + incrementUsage() : void
+  }
+
+  class Barang {
+    - id : bigint
+    - kode_barang : String
+    - nama_barang : String
+    - kategori : String
+    - merk : String
+    - harga : Decimal
+    - stok : Integer
+    - stok_minimum : Integer
+    - metode : String
+    - created_at : DateTime
+    - updated_at : DateTime
+    ..
+    + getStatusStokAttribute() : String
+    + getBadgeClassAttribute() : String
+    + getHargaFormatAttribute() : String
+    + barangMasuk() : HasMany
+    + barangKeluar() : HasMany
+    + serialNumbers() : HasMany
+  }
+
+  class BarangMasuk {
+    - id : bigint
+    - nomor_transaksi : String
+    - barang_id : bigint
+    - jumlah : Integer
+    - harga_beli : Decimal
+    - total_harga : Decimal
+    - tanggal_masuk : Date
+    - supplier : String
+    - created_at : DateTime
+    - updated_at : DateTime
+    ..
+    + {static} generateNomorTransaksi() : String
+    + barang() : BelongsTo
+    + serialNumbers() : HasMany
+  }
+
+  class SerialNumber {
+    - id : bigint
+    - serial_number : String
+    - barang_id : bigint
+    - barang_masuk_id : bigint
+    - harga_beli : Decimal
+    - status : String
+    - tanggal_masuk : Date
+    - tanggal_keluar : Date
+    - created_at : DateTime
+    - updated_at : DateTime
+    ..
+    + getBadgeClassAttribute() : String
+    + scopeReady() : Builder
+    + scopeTerjual() : Builder
+    + barang() : BelongsTo
+    + barangMasuk() : BelongsTo
+    + barangKeluar() : HasOne
+  }
+
+  class BarangKeluar {
+    - id : bigint
+    - nomor_transaksi : String
+    - barang_id : bigint
+    - serial_number_id : bigint
+    - hpp : Decimal
+    - harga_jual : Decimal
+    - laba : Decimal
+    - tanggal_keluar : Date
+    - customer : String
+    - metode_pembayaran : String
+    - created_at : DateTime
+    - updated_at : DateTime
+    ..
+    + {static} generateNomorTransaksi() : String
+    + barang() : BelongsTo
+    + serialNumber() : BelongsTo
+  }
+
+  class Akun {
+    - id : bigint
+    - kode_akun : String
+    - nama_akun : String
+    - tipe_akun : String
+    - kategori : String
+    - saldo_normal : Decimal
+    - posisi_normal : String
+    - parent_id : bigint
+    - deskripsi : String
+    - is_active : Boolean
+    - created_at : DateTime
+    - updated_at : DateTime
+    ..
+    + getFullNameAttribute() : String
+    + scopeActive() : Builder
+    + scopeByType() : Builder
+    + parent() : BelongsTo
+    + children() : HasMany
+  }
+
+  class JurnalEntry {
+    - id : bigint
+    - no_jurnal : String
+    - tanggal : Date
+    - referensi : String
+    - referensi_type : String
+    - keterangan : String
+    - user_id : bigint
+    - created_at : DateTime
+    - updated_at : DateTime
+    ..
+    + {static} generateNoJurnal() : String
+    + getTotalDebitAttribute() : Decimal
+    + getTotalKreditAttribute() : Decimal
+    + details() : HasMany
+    + user() : BelongsTo
+  }
+
+  class JurnalDetail {
+    - id : bigint
+    - jurnal_entry_id : bigint
+    - akun_id : bigint
+    - debit : Decimal
+    - kredit : Decimal
+    - keterangan : String
+    - created_at : DateTime
+    - updated_at : DateTime
+    ..
+    + jurnalEntry() : BelongsTo
+    + akun() : BelongsTo
+  }
+
+  class LaporanStokBarang {
+    - id : bigint
+    - barang_id : bigint
+    - periode : String
+    - total_masuk : Integer
+    - total_keluar : Integer
+    - created_at : DateTime
+    - updated_at : DateTime
+    ..
+    + {static} generateUntukBarang() : void
+    + barang() : BelongsTo
+  }
+
+  class LaporanPenjualan {
+    - id : bigint
+    - user_id : bigint
+    - periode : String
+    - periode_awal : Date
+    - periode_akhir : Date
+    - total_penjualan : Decimal
+    - total_laba : Decimal
+    - created_at : DateTime
+    - updated_at : DateTime
+    ..
+    + {static} generateUntukPeriode() : void
+    + user() : BelongsTo
+  }
+
+  class BukuBesar {
+    - id : bigint
+    - akun_id : bigint
+    - periode : String
+    - saldo_awal : Decimal
+    - saldo_akhir : Decimal
+    - created_at : DateTime
+    - updated_at : DateTime
+    ..
+    + {static} generateUntukAkun() : void
+    + akun() : BelongsTo
+  }
+
+}
+
+' ============================================================
+' PACKAGE: Controllers
+' ============================================================
+package "Controllers" {
+
+  class AuthController {
+    ..
+    + showLogin() : View
+    + login(request) : RedirectResponse
+    + logout(request) : RedirectResponse
+  }
+
+  class DashboardController {
+    ..
+    + index() : View
+  }
+
+  class BarangController {
+    ..
+    + index(request) : View
+    + create() : View
+    + store(request) : RedirectResponse
+    + show(barang) : View
+    + edit(barang) : View
+    + update(request, barang) : RedirectResponse
+    + destroy(barang) : RedirectResponse
+    - generateKodeBarang(kategori) : String
+  }
+
+  class BarangMasukController {
+    ..
+    + index() : View
+    + create() : View
+    + store(request) : RedirectResponse
+    + show(barangMasuk) : View
+    + destroy(barangMasuk) : RedirectResponse
+    - generateSerialNumbers() : Array
+    - createJurnalPembelian() : void
+    - getAkunId(kodeAkun) : Integer
+  }
+
+  class BarangKeluarController {
+    ..
+    + index() : View
+    + create() : View
+    + store(request) : RedirectResponse
+    + show(barangKeluar) : View
+    + destroy(barangKeluar) : RedirectResponse
+    + invoice(nomorTransaksi) : View
+    + getSerialNumbers(request) : JsonResponse
+    + getBarangDetail(request) : JsonResponse
+    - createJurnalPenjualan() : void
+    - getAkunId(kodeAkun) : Integer
+  }
+
+  class AkunController {
+    ..
+    + index(request) : View
+    + create() : View
+    + store(request) : RedirectResponse
+    + edit(akun) : View
+    + update(request, akun) : RedirectResponse
+    + destroy(akun) : RedirectResponse
+  }
+
+  class SerialNumberController {
+    ..
+    + index(request) : View
+    + show(serialNumber) : View
+  }
+
+  class ProfileController {
+    ..
+    + index() : View
+    + updatePassword(request) : RedirectResponse
+  }
+
+}
+
+' ============================================================
+' PACKAGE: Laporan Controllers
+' ============================================================
+package "Laporan Controllers" {
+
+  class LaporanStokController {
+    ..
+    + index(request) : View
+  }
+
+  class LaporanKartuStokController {
+    ..
+    + index(request) : View
+    - snapshotStack(stack) : Array
+    - stackNilai(stack) : Float
+  }
+
+  class LaporanPenjualanController {
+    ..
+    + index(request) : View
+  }
+
+  class LaporanJurnalUmumController {
+    ..
+    + index(request) : View
+  }
+
+  class LaporanBukuBesarController {
+    ..
+    + index(request) : View
+    + detail(request, akun) : View
+  }
+
+}
+
+' ============================================================
+' PACKAGE: Observers & Middleware
+' ============================================================
+package "Observers & Middleware" {
+
+  class LaporanObserver {
+    ..
+    + barangMasukSaved(m) : void
+    + barangMasukDeleted(m) : void
+    + barangKeluarSaved(m) : void
+    + barangKeluarDeleted(m) : void
+    + jurnalDetailSaved(m) : void
+    + jurnalDetailDeleted(m) : void
+  }
+
+  class CheckRole {
+    ..
+    + handle(request, next, role) : Response
+  }
+
+}
+
+' ============================================================
+' RELASI ANTAR MODEL (Association)
+' ============================================================
+
+User "1" --> "0..*" JurnalEntry       : membuat
+User "1" --> "0..*" LaporanPenjualan  : dicatat
+
+Barang "1" --> "0..*" BarangMasuk     : memiliki
+Barang "1" --> "0..*" SerialNumber    : memiliki
+Barang "1" --> "0..*" BarangKeluar    : memiliki
+Barang "1" --> "0..*" LaporanStokBarang : dicatat
+
+BarangMasuk "1" --> "1..*" SerialNumber  : menghasilkan
+SerialNumber "1" --> "0..1" BarangKeluar : terjual
+
+Akun "0..1" --> "0..*" Akun           : parent-child
+Akun "1" --> "0..*" JurnalDetail      : digunakan
+Akun "1" --> "0..*" BukuBesar         : dicatat
+
+JurnalEntry "1" --> "2..*" JurnalDetail : terdiri dari
+
+' ============================================================
+' RELASI CONTROLLER → MODEL (Dependency)
+' ============================================================
+
+BarangController       ..> Barang           : uses
+BarangMasukController  ..> BarangMasuk      : uses
+BarangMasukController  ..> SerialNumber     : uses
+BarangMasukController  ..> JurnalEntry      : uses
+BarangMasukController  ..> Akun             : uses
+BarangKeluarController ..> BarangKeluar     : uses
+BarangKeluarController ..> SerialNumber     : uses
+BarangKeluarController ..> JurnalEntry      : uses
+BarangKeluarController ..> Akun             : uses
+AkunController         ..> Akun             : uses
+SerialNumberController ..> SerialNumber     : uses
+DashboardController    ..> Barang           : uses
+DashboardController    ..> BarangMasuk      : uses
+DashboardController    ..> BarangKeluar     : uses
+
+LaporanStokController      ..> Barang              : uses
+LaporanStokController      ..> LaporanStokBarang   : uses
+LaporanPenjualanController ..> BarangKeluar        : uses
+LaporanPenjualanController ..> LaporanPenjualan    : uses
+LaporanJurnalUmumController ..> JurnalEntry        : uses
+LaporanBukuBesarController ..> Akun               : uses
+LaporanBukuBesarController ..> JurnalDetail       : uses
+LaporanBukuBesarController ..> BukuBesar          : uses
+
+LaporanObserver ..> LaporanStokBarang  : generates
+LaporanObserver ..> LaporanPenjualan   : generates
+LaporanObserver ..> BukuBesar          : generates
+LaporanObserver ..> BarangMasuk        : observes
+LaporanObserver ..> BarangKeluar       : observes
+LaporanObserver ..> JurnalDetail       : observes
+
+CheckRole ..> User : validates
+
+@enduml
